@@ -8,15 +8,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          # SourceMod 1.12 : serveur 32 bits ; SourceMod 1.13 : serveur 64 bits
+          - sm_branch: "1.12"
+            sm_build: 1.12.0-git7266
+            arch: x86
+          - sm_branch: "1.13"
+            sm_build: 1.13.0-git7509
+            arch: x64
     env:
-      SM_BUILD: 1.12.0-git7259
       STEAMWORKS_INC_COMMIT: f0c1b62dff615511b27824aaa2815c7dc58d2716
     steps:
       - uses: actions/checkout@v4
 
-      - name: SourceMod 1.12
+      - name: SourceMod ${{ matrix.sm_branch }}
         run: |
-          curl -fsSL "https://sm.alliedmods.net/smdrop/1.12/sourcemod-${SM_BUILD}-linux.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          curl -fsSL "https://sm.alliedmods.net/smdrop/${{ matrix.sm_branch }}/sourcemod-${{ matrix.sm_build }}-linux.tar.gz" | tar xz -C "$RUNNER_TEMP"
           curl -fsSL -o "$RUNNER_TEMP/addons/sourcemod/scripting/include/SteamWorks.inc" \
             "https://raw.githubusercontent.com/KyleSanderson/SteamWorks/${STEAMWORKS_INC_COMMIT}/Pawn/includes/SteamWorks.inc"
 
@@ -31,5 +40,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: plugins
+          name: plugins-sm${{ matrix.sm_branch }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/plugins

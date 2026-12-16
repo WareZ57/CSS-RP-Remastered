@@ -3,6 +3,30 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Sauf mention contraire, les règles, prix,
 salaires, peines, cautions et messages sont ceux de la version de 2013.
 
+## [2.1.0] - 2026-12-16
+
+Mise à jour de Counter-Strike: Source du 15 décembre 2026 (version 11345315) : le mode n'a besoin d'aucune
+correction, et il tourne maintenant aussi sur le serveur 64 bits.
+
+### Ajouté
+
+- Serveur 64 bits (lanceur `srcds_run_64`, livré par Valve avec cette mise à jour) : plugins compilés pour
+  SourceMod 1.13 dans le zip `sm1.13-x64` de la release. Installation 32 et 64 bits décrite dans le README.
+- Compilation automatique avec SourceMod 1.12 et 1.13 (GitHub Actions).
+
+### Modifié
+
+- Plugin `roleplay.smx` recompilé en version 2.1.0 avec SourceMod 1.12.0.7266 (code inchangé).
+
+### Vérifié
+
+- Nouvelle version de CS:S, en 32 bits (SourceMod 1.12) et en 64 bits (SourceMod 1.13), avec des bots : métiers,
+  argent et salaire, police (armurerie, taser, prison et caution), vol, portes à clef, sac et meubles, changement de
+  pseudo, lancer de grenade, mise à feu de Grenade Effects (sur un dégât de grenade simulé), achats bloqués, fin de
+  round bloquée, réapparition et sauvegarde SQLite, sans erreur.
+- Le mode n'utilise aucune des fonctions de SourceMod que cette mise à jour a cassées en 32 bits
+  (`CS_GetClientClanTag`, `CS_GetTeamScore`, `CS_SetTeamScore`, corrigées dans SourceMod 1.12.0.7267).
+
 ## [2.0.0] - 2026-10-26
 
 Remaster complet de CSS-RP 1.1.1 (2013), réécrit pour SourceMod 1.12.

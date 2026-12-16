@@ -52,7 +52,7 @@ Un serveur roleplay complet pour Counter-Strike: Source, sur la ville d'Oviscity
 ```
 cstrike/
 ├── addons/sourcemod/
-│   ├── plugins/               plugins compilés (SourceMod 1.12)
+│   ├── plugins/               plugins compilés pour le serveur 32 bits (SourceMod 1.12)
 │   ├── scripting/             sources des plugins
 │   └── configs/roleplay/      positions par map, messages du chat, panneau !infos, liens
 └── cfg/roleplay_server.cfg    réglages de partie indispensables
@@ -70,12 +70,29 @@ docs/archives/2013/            les pages de 2013 de Messiah93 et de clan-family
 
 ## Installation
 
-Prérequis : un serveur dédié Counter-Strike: Source (Linux ou Windows), [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable)
-et [SourceMod 1.12](https://www.sourcemod.net/downloads.php?branch=stable). Testé avec SourceMod 1.12.0.7259 et
-Metamod:Source 1.12.0-git1228. L'extension [SteamWorks](https://github.com/KyleSanderson/SteamWorks/releases) est
-facultative : elle affiche « RolePlay » comme nom du jeu dans la liste des serveurs.
+Le mode tourne sur le serveur dédié 32 bits de Counter-Strike: Source (Linux ou Windows) et sur le serveur 64 bits,
+que Valve livre complet (lanceur `srcds_run_64` compris) depuis la mise à jour du 15 décembre 2026 (testé sous Linux).
+Les plugins compilés ne sont pas les mêmes : prendre le zip de la
+[dernière release](https://github.com/WareZ57/CSS-RP-Remastered/releases/latest) qui correspond au serveur.
 
-1. **Fichiers** : copier le dossier `cstrike/` du dépôt par-dessus le dossier `cstrike/` du serveur.
+| Serveur | Zip de la release | Prérequis |
+|---|---|---|
+| 32 bits (`srcds_run`) | `CSS-RP-Remastered-<version>-sm1.12-x86.zip` | [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable) et [SourceMod 1.12](https://www.sourcemod.net/downloads.php?branch=stable) |
+| 64 bits (`srcds_run_64`) | `CSS-RP-Remastered-<version>-sm1.13-x64.zip` | [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable) et [SourceMod 1.13](https://www.sourcemod.net/downloads.php?branch=dev) : leurs paquets Linux contiennent aussi le 64 bits |
+
+Les plugins du dépôt (`cstrike/addons/sourcemod/plugins/`) sont ceux du zip 32 bits : SourceMod 1.12 ne charge pas les
+plugins compilés pour la 1.13, et le serveur 64 bits demande SourceMod 1.13.
+
+Testé le 2026-12-16 sur la version 11345315 de CS:S avec Metamod:Source 1.12.0-git1231 : en 32 bits avec SourceMod
+1.12.0.7266, en 64 bits avec SourceMod 1.13.0.7509. En 32 bits, prendre SourceMod 1.12.0.7267 ou plus récent, ou
+laisser sa mise à jour automatique active : la mise à jour de CS:S a déplacé des données que SourceMod 1.12.0.7267
+corrige. Le mode ne s'en sert pas, d'autres plugins si.
+
+L'extension [SteamWorks](https://github.com/KyleSanderson/SteamWorks/releases) est facultative : elle affiche
+« RolePlay » comme nom du jeu dans la liste des serveurs. Sa version officielle (1.2.3c, toujours chargée par la
+version 11345315) n'existe qu'en 32 bits ; en 64 bits, le nom du jeu reste celui de CS:S.
+
+1. **Fichiers** : copier le dossier `cstrike/` du zip par-dessus le dossier `cstrike/` du serveur.
 2. **Maps** : décompresser les maps et les copier, avec leurs `.nav`, dans `cstrike/maps/` du serveur :
    ```sh
    bunzip2 -k maps/*.bsp.bz2
@@ -97,7 +114,7 @@ facultative : elle affiche « RolePlay » comme nom du jeu dans la liste des ser
    exec roleplay_server.cfg
    ```
 5. **Démarrage** : lancer le serveur sur la map de référence, par exemple
-   `./srcds_run -game cstrike +map rp_oviscity_frez_v1 +maxplayers 32`.
+   `./srcds_run -game cstrike +map rp_oviscity_frez_v1 +maxplayers 32` (64 bits : `./srcds_run_64`, mêmes options).
 6. **Téléchargement des maps** : les maps dépassent la limite d'envoi du serveur de jeu ; il faut un FastDL. Déposer les
    `.bsp.bz2` dans un dossier `maps/` d'un serveur web, puis dans `server.cfg` : `sv_downloadurl "http://votre-site/chemin/"`.
 7. **Admins** : comme d'habitude avec SourceMod (`configs/admins_simple.ini`). Les commandes d'administration du mode

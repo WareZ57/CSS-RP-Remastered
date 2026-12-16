@@ -10,7 +10,7 @@
 #undef REQUIRE_PLUGIN
 #include <basecomm>
 
-#define PLUGIN_VERSION "2.0.0"
+#define PLUGIN_VERSION "2.1.0"
 #define LOGO "\x04[CSS-RP] \x01"
 #define MAX_CASH 65535
 #define MAX_BANK 2000000000
