@@ -11,7 +11,16 @@ void DB_Connect()
 {
 	if (!SQL_CheckConfig("roleplay"))
 	{
-		LogError("Section « roleplay » absente de configs/databases.cfg : rien ne sera sauvegardé");
+		// Sans section « roleplay » dans configs/databases.cfg : base SQLite locale (data/sqlite/roleplay.sq3)
+		char error[255];
+		Database db = SQLite_UseDatabase("roleplay", error, sizeof(error));
+		if (db == null)
+		{
+			LogError("Base SQLite locale roleplay impossible à ouvrir : %s", error);
+			return;
+		}
+		LogMessage("Section « roleplay » absente de configs/databases.cfg : base SQLite locale data/sqlite/roleplay.sq3");
+		DB_OnConnect(db, "", 0);
 		return;
 	}
 	Database.Connect(DB_OnConnect, "roleplay");

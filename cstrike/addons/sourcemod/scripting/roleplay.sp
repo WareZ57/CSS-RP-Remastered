@@ -10,7 +10,7 @@
 #undef REQUIRE_PLUGIN
 #include <basecomm>
 
-#define PLUGIN_VERSION "2.1.0"
+#define PLUGIN_VERSION "2.1.1"
 #define LOGO "\x04[CSS-RP] \x01"
 #define MAX_CASH 65535
 #define MAX_BANK 2000000000
@@ -74,6 +74,7 @@ int g_Clock;
 
 ConVar g_cvBlockRoundEnd;
 ConVar g_cvGameDesc;
+ConVar g_cvServerCfg;
 ConVar g_cvServerName;
 ConVar g_cvGrabSpeed;
 ConVar g_cvGrabDistance;
@@ -101,6 +102,7 @@ char g_GrabSound[PLATFORM_MAX_PATH];
 public void OnPluginStart()
 {
 	g_cvBlockRoundEnd = CreateConVar("sm_rp_block_roundend", "1", "1 = le round ne se termine jamais (sinon tout le monde réapparaît)", _, true, 0.0, true, 1.0);
+	g_cvServerCfg = CreateConVar("sm_rp_server_cfg", "1", "1 = exécuter cfg/roleplay_server.cfg à chaque map (réglages de partie du mode)", _, true, 0.0, true, 1.0);
 	g_cvGameDesc = CreateConVar("sm_rp_gamedesc", "RolePlay", "Nom du jeu dans la liste des serveurs (extension SteamWorks)");
 	g_cvServerName = CreateConVar("sm_rp_name", "", "Nom de la communauté dans les messages (« Bienvenue sur le Roleplay <nom> »)");
 	g_cvGrabSpeed = CreateConVar("sm_grabber_speed", "10.0", "Vitesse à laquelle un objet porté suit le joueur");
@@ -222,6 +224,11 @@ public void OnMapStart()
 
 public void OnConfigsExecuted()
 {
+	// Réglages de partie du mode (cfg/roleplay_server.cfg), sans ligne à ajouter dans server.cfg
+	if (g_cvServerCfg.BoolValue)
+	{
+		ServerCommand("exec roleplay_server.cfg");
+	}
 #if defined _SteamWorks_Included
 	if (GetFeatureStatus(FeatureType_Native, "SteamWorks_SetGameDescription") == FeatureStatus_Available)
 	{

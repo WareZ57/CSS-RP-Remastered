@@ -1,5 +1,7 @@
 # CSS-RP Remastered
 
+> **Installation** : avec Metamod:Source 1.12 et SourceMod (1.12 en 32 bits, 1.13 en 64 bits) déjà sur le serveur, décompresser le zip de la [dernière release](https://github.com/WareZ57/CSS-RP-Remastered/releases/latest) dans `cstrike/` et redémarrer ([détails](#installation)).
+
 Si vous êtes né dans les années 90 et que vous jouiez à Counter-Strike: Source entre 2010 et 2013, vous avez sûrement
 connu le « Roleplay CS:S ». J'y ai énormément joué pendant ma jeunesse, des heures durant.
 
@@ -55,7 +57,8 @@ cstrike/
 │   ├── plugins/               plugins compilés pour le serveur 32 bits (SourceMod 1.12)
 │   ├── scripting/             sources des plugins
 │   └── configs/roleplay/      positions par map, messages du chat, panneau !infos, liens
-└── cfg/roleplay_server.cfg    réglages de partie indispensables
+├── cfg/roleplay_server.cfg    réglages de partie, appliqués par le plugin à chaque map
+└── cfg/mapcycle_roleplay.txt  cycle des 4 maps
 maps/                          les 4 maps (.bsp.bz2) et la navigation des bots (.nav)
 docs/archives/2013/            les pages de 2013 de Messiah93 et de clan-family
 ```
@@ -70,9 +73,9 @@ docs/archives/2013/            les pages de 2013 de Messiah93 et de clan-family
 
 ## Installation
 
-Le mode tourne sur le serveur dédié 32 bits de Counter-Strike: Source (Linux ou Windows) et sur le serveur 64 bits,
-que Valve livre complet (lanceur `srcds_run_64` compris) depuis la mise à jour du 15 décembre 2026 (testé sous Linux).
-Les plugins compilés ne sont pas les mêmes : prendre le zip de la
+Prérequis : un serveur dédié Counter-Strike: Source avec Metamod:Source 1.12 et SourceMod. Le serveur 32 bits
+(Linux ou Windows) et le serveur 64 bits, que Valve livre complet (lanceur `srcds_run_64` compris) depuis la mise à
+jour du 15 décembre 2026 (testé sous Linux), n'ont pas les mêmes plugins compilés : prendre le zip de la
 [dernière release](https://github.com/WareZ57/CSS-RP-Remastered/releases/latest) qui correspond au serveur.
 
 | Serveur | Zip de la release | Prérequis |
@@ -80,45 +83,34 @@ Les plugins compilés ne sont pas les mêmes : prendre le zip de la
 | 32 bits (`srcds_run`) | `CSS-RP-Remastered-<version>-sm1.12-x86.zip` | [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable) et [SourceMod 1.12](https://www.sourcemod.net/downloads.php?branch=stable) |
 | 64 bits (`srcds_run_64`) | `CSS-RP-Remastered-<version>-sm1.13-x64.zip` | [Metamod:Source 1.12](https://www.sourcemm.net/downloads.php?branch=stable) et [SourceMod 1.13](https://www.sourcemod.net/downloads.php?branch=dev) : leurs paquets Linux contiennent aussi le 64 bits |
 
+1. **Décompresser** le zip dans le dossier `cstrike/` du serveur. Il contient `addons/`, `cfg/` et `maps/` (les 4 maps
+   déjà décompressées, avec leurs `.nav`).
+2. **Redémarrer** le serveur sur une map du mode, par exemple
+   `./srcds_run -game cstrike +map rp_oviscity_frez_v1 +maxplayers 32` (64 bits : `./srcds_run_64`, mêmes options).
+
+Rien à compiler, à renommer ni à éditer :
+- **Réglages de partie** : le plugin exécute `cfg/roleplay_server.cfg` à chaque map (`sm_rp_server_cfg 0` dans
+  `cfg/sourcemod/roleplay.cfg` pour l'en empêcher) ; ce fichier passe aussi au cycle des 4 maps
+  (`cfg/mapcycle_roleplay.txt`).
+- **Sauvegarde** : sans réglage, base SQLite locale (`addons/sourcemod/data/sqlite/roleplay.sq3`), tables créées au
+  premier démarrage. Pour MySQL, ajouter une section `"roleplay"` dans `addons/sourcemod/configs/databases.cfg`, à
+  l'intérieur de `"Databases"` : `"driver" "mysql"`, avec `"host"`, `"database"`, `"user"` et `"pass"`.
+- **Téléchargement des maps par les joueurs** : les maps dépassent la limite d'envoi du serveur de jeu ; il faut un
+  FastDL. Déposer les `.bsp.bz2` du dossier `maps/` du dépôt dans un dossier `maps/` d'un serveur web, puis dans
+  `server.cfg` : `sv_downloadurl "http://votre-site/chemin/"`.
+- **Admins** : comme d'habitude avec SourceMod (`configs/admins_simple.ini`). Les commandes d'administration du mode
+  demandent le droit root (`z`) ; `sm_ent` demande le droit admin (`b`).
+- **SteamWorks** ([extension](https://github.com/KyleSanderson/SteamWorks/releases), facultative) : affiche
+  « RolePlay » comme nom du jeu dans la liste des serveurs. Sa version officielle (1.2.3c) n'existe qu'en 32 bits ;
+  en 64 bits, le nom du jeu reste celui de CS:S.
+
 Les plugins du dépôt (`cstrike/addons/sourcemod/plugins/`) sont ceux du zip 32 bits : SourceMod 1.12 ne charge pas les
 plugins compilés pour la 1.13, et le serveur 64 bits demande SourceMod 1.13.
 
-Testé le 2026-12-16 sur la version 11345315 de CS:S avec Metamod:Source 1.12.0-git1231 : en 32 bits avec SourceMod
-1.12.0.7266, en 64 bits avec SourceMod 1.13.0.7509. En 32 bits, prendre SourceMod 1.12.0.7267 ou plus récent, ou
-laisser sa mise à jour automatique active : la mise à jour de CS:S a déplacé des données que SourceMod 1.12.0.7267
-corrige. Le mode ne s'en sert pas, d'autres plugins si.
-
-L'extension [SteamWorks](https://github.com/KyleSanderson/SteamWorks/releases) est facultative : elle affiche
-« RolePlay » comme nom du jeu dans la liste des serveurs. Sa version officielle (1.2.3c, toujours chargée par la
-version 11345315) n'existe qu'en 32 bits ; en 64 bits, le nom du jeu reste celui de CS:S.
-
-1. **Fichiers** : copier le dossier `cstrike/` du zip par-dessus le dossier `cstrike/` du serveur.
-2. **Maps** : décompresser les maps et les copier, avec leurs `.nav`, dans `cstrike/maps/` du serveur :
-   ```sh
-   bunzip2 -k maps/*.bsp.bz2
-   cp maps/*.bsp maps/*.nav /chemin/du/serveur/cstrike/maps/
-   ```
-   Sous Windows, 7-Zip ouvre les `.bz2`.
-3. **Base de données** : ajouter cette section dans `cstrike/addons/sourcemod/configs/databases.cfg`, à l'intérieur de
-   `"Databases"` ; les tables sont créées au premier démarrage :
-   ```
-   "roleplay"
-   {
-       "driver"    "sqlite"
-       "database"  "roleplay"
-   }
-   ```
-   Pour MySQL : `"driver" "mysql"`, avec `"host"`, `"database"`, `"user"` et `"pass"`.
-4. **Réglages** : ajouter cette ligne à la fin de `cstrike/cfg/server.cfg` :
-   ```
-   exec roleplay_server.cfg
-   ```
-5. **Démarrage** : lancer le serveur sur la map de référence, par exemple
-   `./srcds_run -game cstrike +map rp_oviscity_frez_v1 +maxplayers 32` (64 bits : `./srcds_run_64`, mêmes options).
-6. **Téléchargement des maps** : les maps dépassent la limite d'envoi du serveur de jeu ; il faut un FastDL. Déposer les
-   `.bsp.bz2` dans un dossier `maps/` d'un serveur web, puis dans `server.cfg` : `sv_downloadurl "http://votre-site/chemin/"`.
-7. **Admins** : comme d'habitude avec SourceMod (`configs/admins_simple.ini`). Les commandes d'administration du mode
-   demandent le droit root (`z`) ; `sm_ent` demande le droit admin (`b`).
+Testé le 2026-12-16 sur la version 11345315 de CS:S, sur un serveur neuf où seul le zip de la release a été décompressé
+après Metamod:Source 1.12.0-git1231 : en 32 bits avec SourceMod 1.12.0.7266, en 64 bits avec SourceMod 1.13.0.7509.
+En 32 bits, prendre SourceMod 1.12.0.7267 ou plus récent, ou laisser sa mise à jour automatique active : la mise à jour
+de CS:S a déplacé des données que SourceMod 1.12.0.7267 corrige. Le mode ne s'en sert pas, d'autres plugins si.
 
 Vérification : `sm plugins list` dans la console du serveur doit lister Roleplay, Grenade Effects, Local-Talk,
 Message teammate_attack et Cachekill.

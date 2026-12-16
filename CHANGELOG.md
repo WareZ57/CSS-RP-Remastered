@@ -3,6 +3,29 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Sauf mention contraire, les règles, prix,
 salaires, peines, cautions et messages sont ceux de la version de 2013.
 
+## [2.1.1] - 2026-12-16
+
+Installation par simple décompression : le zip de la release se décompresse dans `cstrike/`, on redémarre, et le mode
+marche, sans rien compiler, renommer ni éditer.
+
+### Modifié
+
+- Zips de la release : leur contenu se pose tel quel dans `cstrike/` (`addons/`, `cfg/`, `maps/`), maps déjà
+  décompressées.
+- Le plugin exécute `cfg/roleplay_server.cfg` à chaque map (nouvelle cvar `sm_rp_server_cfg`, 1 par défaut) : plus de
+  ligne à ajouter dans `server.cfg`. Ce fichier règle aussi le cycle des 4 maps (`cfg/mapcycle_roleplay.txt`).
+- Sans section `"roleplay"` dans `databases.cfg`, sauvegarde dans une base SQLite locale (`data/sqlite/roleplay.sq3`)
+  au lieu de ne rien sauvegarder : plus de fichier à éditer.
+- Les 5 plugins recompilés dans des dossiers neutres (SourceMod 1.12.0.7266 en 32 bits, 1.13.0.7509 en 64 bits) : les
+  smx de la 2.1.0 contenaient les chemins de la machine qui les avait compilés.
+
+### Vérifié
+
+- Sur un serveur neuf (version 11345315 de CS:S, Metamod:Source et SourceMod seuls), zip de la release tel que
+  téléchargé décompressé dans `cstrike/` puis redémarrage, en 32 bits (SourceMod 1.12) et en 64 bits (SourceMod 1.13) :
+  les 5 plugins se chargent, réglages et cycle des maps appliqués, base SQLite créée et remplie, partie de bots
+  (métiers, argent, police, prison, vol, portes, sac, achats et fin de round bloqués) sans erreur.
+
 ## [2.1.0] - 2026-12-16
 
 Mise à jour de Counter-Strike: Source du 15 décembre 2026 (version 11345315) : le mode n'a besoin d'aucune
